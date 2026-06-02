@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Design Tokens ─────────────────────────────────────────────── */
+:root {
+  /* Brand Colors */
+  --gold: 38 72% 60%;
+  --gold-light: 38 72% 75%;
+  --gold-dark: 38 72% 45%;
+  --rose: 0 35% 73%;
+  --sage: 110 15% 67%;
+  --cream: 34 50% 95%;
+  --charcoal: 240 24% 14%;
+
+  /* Semantic Colors */
+  --background: 34 50% 97%;
+  --foreground: 240 24% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 24% 10%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 24% 10%;
+  --primary: 38 72% 60%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 240 10% 96%;
+  --secondary-foreground: 240 24% 14%;
+  --muted: 240 10% 96%;
+  --muted-foreground: 240 5% 46%;
+  --accent: 0 35% 73%;
+  --accent-foreground: 240 24% 10%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 6% 90%;
+  --input: 240 6% 90%;
+  --ring: 38 72% 60%;
+  --radius: 0.75rem;
+
+  /* Sidebar */
+  --sidebar: 240 24% 8%;
+  --sidebar-foreground: 0 0% 95%;
+  --sidebar-accent: 38 72% 60%;
+  --sidebar-muted: 240 10% 20%;
+}
+
+.dark {
+  --background: 240 20% 6%;
+  --foreground: 34 30% 92%;
+  --card: 240 20% 9%;
+  --card-foreground: 34 30% 92%;
+  --popover: 240 20% 9%;
+  --popover-foreground: 34 30% 92%;
+  --primary: 38 72% 60%;
+  --primary-foreground: 240 24% 5%;
+  --secondary: 240 15% 15%;
+  --secondary-foreground: 34 30% 92%;
+  --muted: 240 15% 15%;
+  --muted-foreground: 240 5% 55%;
+  --accent: 0 35% 73%;
+  --accent-foreground: 240 24% 5%;
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 15% 18%;
+  --input: 240 15% 18%;
+  --ring: 38 72% 55%;
+
+  --sidebar: 240 24% 5%;
+  --sidebar-foreground: 34 20% 90%;
+}
+
+/* ─── Base Styles ───────────────────────────────────────────────── */
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* ─── Glass Effects ─────────────────────────────────────────────── */
+.glass {
+  background: hsl(var(--card) / 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border) / 0.5);
+}
+
+.dark .glass {
+  background: hsl(var(--card) / 0.5);
+  border-color: hsl(var(--border) / 0.3);
+}
+
+.glass-strong {
+  background: hsl(var(--card) / 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid hsl(var(--border) / 0.6);
+}
+
+/* ─── Premium Gradients ─────────────────────────────────────────── */
+.gradient-gold {
+  background: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-light)));
+}
+
+.gradient-primary {
+  background: linear-gradient(135deg, hsl(38 72% 55%), hsl(28 80% 65%));
+}
+
+.gradient-dark {
+  background: linear-gradient(180deg, hsl(240 24% 8%), hsl(240 24% 4%));
+}
+
+.gradient-mesh {
+  background:
+    radial-gradient(at 0% 0%, hsl(var(--gold) / 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsl(var(--accent) / 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsl(var(--sage) / 0.06) 0px, transparent 50%),
+    hsl(var(--background));
+}
+
+.dark .gradient-mesh {
+  background:
+    radial-gradient(at 0% 0%, hsl(var(--gold) / 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsl(var(--accent) / 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, hsl(var(--sage) / 0.03) 0px, transparent 50%),
+    hsl(var(--background));
+}
+
+/* ─── Shimmer Animation ─────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--muted-foreground) / 0.1) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ─── Glow Effect ───────────────────────────────────────────────── */
+.glow-gold {
+  box-shadow: 0 0 20px hsl(var(--gold) / 0.15),
+              0 0 60px hsl(var(--gold) / 0.05);
+}
+
+.dark .glow-gold {
+  box-shadow: 0 0 20px hsl(var(--gold) / 0.2),
+              0 0 60px hsl(var(--gold) / 0.08);
+}
+
+/* ─── Card Hover ────────────────────────────────────────────────── */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px hsl(var(--foreground) / 0.08);
+}
+
+.dark .card-hover:hover {
+  box-shadow: 0 12px 40px hsl(0 0% 0% / 0.3);
+}
+
+/* ─── Pulse Dot ─────────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* ─── Fade In Animation ─────────────────────────────────────────── */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+/* Staggered children */
+.stagger-children > * {
+  opacity: 0;
+  animation: fade-in-up 0.4s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 420ms; }
+
+/* ─── Typography ────────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--accent)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

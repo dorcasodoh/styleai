@@ -1,0 +1,170 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String?
+  password       String?
+  image          String?
+  gender         String?
+  preferredStyle String?
+  favoriteColors String?   @db.Text
+  clothingSizes  String?   @db.Text
+  location       String?
+  role           String    @default("USER")
+  emailVerified  DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  wardrobeItems   WardrobeItem[]
+  outfits         Outfit[]
+  favorites       Favorite[]
+  styleProfile    StyleProfile?
+  chatMessages    ChatMessage[]
+  recommendations Recommendation[]
+  accounts        Account[]
+  sessions        Session[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model WardrobeItem {
+  id         String    @id @default(cuid())
+  userId     String
+  imageUrl   String
+  name       String
+  category   String
+  color      String
+  material   String?
+  pattern    String?
+  style      String?
+  season     String?   @db.Text
+  formality  String    @default("CASUAL")
+  brand      String?
+  notes      String?   @db.Text
+  wearCount  Int       @default(0)
+  lastWornAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outfitItems OutfitItem[]
+
+  @@index([userId])
+  @@index([category])
+}
+
+model Outfit {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  occasion    String
+  description String?  @db.Text
+  reasoning   String?  @db.Text
+  styleScore  Int?
+  weatherNote String?
+  createdAt   DateTime @default(now())
+
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     OutfitItem[]
+  favorites Favorite[]
+
+  @@index([userId])
+}
+
+model OutfitItem {
+  id             String @id @default(cuid())
+  outfitId       String
+  wardrobeItemId String
+
+  outfit       Outfit       @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  wardrobeItem WardrobeItem @relation(fields: [wardrobeItemId], references: [id], onDelete: Cascade)
+}
+
+model Recommendation {
+  id        String   @id @default(cuid())
+  userId    String
+  occasion  String
+  weather   String?  @db.Text
+  outfits   String   @db.Text
+  accepted  Boolean?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Favorite {
+  id         String    @id @default(cuid())
+  userId     String
+  outfitId   String
+  wornCount  Int       @default(0)
+  lastWornAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outfit Outfit @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, outfitId])
+}
+
+model StyleProfile {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  topColors     String?  @db.Text
+  topCategories String?  @db.Text
+  acceptedCount Int      @default(0)
+  rejectedCount Int      @default(0)
+  styleDna      String?  @db.Text
+  updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  role      String
+  content   String   @db.Text
+  metadata  String?  @db.Text
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
